@@ -1,14 +1,21 @@
 package com.example.data.ai
 
 import android.graphics.Bitmap
+import com.example.data.dictionary.DictionaryItem
+import com.example.data.dictionary.ItemDictionary
+import com.example.data.dictionary.MunicipalityDictionary
 import com.example.data.model.ClarificationQuestion
+import com.example.data.model.DecisionSource
 import com.example.data.model.LearnedRule
 import com.example.data.model.Municipality
 import com.example.data.model.QuestionOption
 import com.example.data.model.SortingResult
+import com.example.data.model.WasteCategory
 import com.example.data.repository.MunicipalityData
 import org.json.JSONObject
 import java.time.LocalDate
+
+private const val GENERIC_DEFAULT_ADVICE_PREFIX = "自治体指定の収集袋に入れ"
 
 class WasteClassifierEngine(
     private val geminiService: GeminiWasteService = GeminiWasteService()
@@ -33,7 +40,10 @@ class WasteClassifierEngine(
         fallbackItemKeyword: String? = null,
         customApiKey: String? = null,
         targetItemHint: String? = null,
-        learnedRules: List<LearnedRule> = emptyList()
+        learnedRules: List<LearnedRule> = emptyList(),
+        ocrText: String? = null,
+        forceAi: Boolean = false,
+        dictionary: MunicipalityDictionary? = null
     ): AnalysisOutput {
         if (bitmap != null) {
             // Learned rules first: if the user specified the item (hint / keyword),
@@ -46,6 +56,16 @@ class WasteClassifierEngine(
                 }
             }
 
+            // On-device OCR pre-read: match the recognized text against local routes
+            // (learned rules -> official dictionary -> keyword engine) before calling Gemini.
+            // Skipped when the user explicitly asks for a detailed AI verdict (forceAi).
+            if (!forceAi && !ocrText.isNullOrBlank()) {
+                matchOcrTextLocally(ocrText, municipality, learnedRules, dictionary)?.let { localResult ->
+                    return AnalysisOutput.Resolved(localResult.copy(canRequestAiDetail = true))
+                }
+            }
+
+            val rulesText = MunicipalityRulesPrompt.build(municipality)
             val aiResult = geminiService.analyzeWasteImage(
                 bitmap = bitmap,
                 municipalityName = municipality.name,
@@ -53,28 +73,29 @@ class WasteClassifierEngine(
                 oversizedThresholdCm = municipality.oversizedThresholdCm,
                 customApiKey = customApiKey,
                 targetItemHint = targetItemHint,
-                municipalityRulesText = MunicipalityRulesPrompt.build(municipality)
+                municipalityRulesText = rulesText,
+                ocrHintText = ocrText
             )
 
             when (aiResult) {
                 is WasteAiAnalysisResult.Success -> {
-                    val parsed = parseAiResponse(aiResult.jsonText, municipality, learnedRules)
+                    val parsed = parseAiResponse(aiResult.jsonText, municipality, learnedRules, rulesText.isNotBlank())
                     if (parsed != null) return parsed
                     // If JSON parsing fails:
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules, dictionary)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules, dictionary)
                     return AnalysisOutput.Error("AIの解析結果を処理できませんでした。もう一度撮影するか、品名検索をご利用ください。")
                 }
                 is WasteAiAnalysisResult.KeyMissing -> {
                     // Stop silent fallback to plastic case!
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules, dictionary)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules, dictionary)
                     return AnalysisOutput.Error("Gemini APIキーが未設定です。右上の鍵アイコン🔑から無料のAPIキーを登録すると、高精度なAI画像認識をご利用いただけます。")
                 }
                 is WasteAiAnalysisResult.Error -> {
                     // Stop silent fallback to plastic case!
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules, dictionary)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules, dictionary)
                     return AnalysisOutput.Error("AI画像判定エラー: ${aiResult.message}\nAPIキーの有効性や通信状態をご確認ください。")
                 }
             }
@@ -84,16 +105,92 @@ class WasteClassifierEngine(
         val query = targetItemHint?.trim()?.ifBlank { null }
             ?: fallbackItemKeyword?.trim()
             ?: "不用品"
-        return analyzeByKeyword(query, municipality, learnedRules)
+        return analyzeByKeyword(query, municipality, learnedRules, dictionary)
+    }
+
+    /**
+     * Matches on-device OCR text against the local decision routes.
+     * Returns a verdict only for confident local hits; null means "ask Gemini".
+     */
+    private fun matchOcrTextLocally(
+        ocrText: String,
+        municipality: Municipality,
+        learnedRules: List<LearnedRule>,
+        dictionary: MunicipalityDictionary?
+    ): SortingResult? {
+        // 1) Learned rules (whole text match)
+        findLearnedRule(ocrText, learnedRules)?.let { rule ->
+            return buildLearnedResult(rule.itemName, rule, municipality)
+        }
+        // 2) Official item dictionary (whole text match)
+        if (dictionary != null) {
+            ItemDictionary.find(ocrText, dictionary)?.let { item ->
+                return buildDictionaryResult(item, dictionary, municipality)
+            }
+        }
+        // 3) Keyword engine probe per OCR line. Only curated branch hits count:
+        //    the generic default branch (echoes the query with generic advice) is rejected.
+        val candidates = ocrText.lines()
+            .map { it.trim() }
+            .filter { it.length in 2..40 }
+            .distinct()
+            .take(12)
+        for (candidate in candidates) {
+            val output = analyzeByKeywordInternal(candidate, municipality, learnedRules, dictionary)
+            if (output is AnalysisOutput.Resolved) {
+                val r = output.result
+                val isGenericDefault = r.itemName == candidate && r.disposalAdvice.startsWith(GENERIC_DEFAULT_ADVICE_PREFIX)
+                if (!isGenericDefault && r.decisionSource != DecisionSource.AI) {
+                    return r
+                }
+                if (!isGenericDefault && r.itemName != candidate) {
+                    return r.copy(decisionSource = DecisionSource.KEYWORD)
+                }
+            }
+        }
+        return null
     }
 
     /**
      * Analyze by keyword / text query
      */
-    fun analyzeByKeyword(query: String, municipality: Municipality, learnedRules: List<LearnedRule> = emptyList()): AnalysisOutput {
+    /**
+     * Keyword route: learned rules -> official dictionary -> keyword rule engine.
+     * Results decided by the rule engine are stamped with DecisionSource.KEYWORD
+     * (learned / dictionary results keep their own source).
+     */
+    fun analyzeByKeyword(
+        query: String,
+        municipality: Municipality,
+        learnedRules: List<LearnedRule> = emptyList(),
+        dictionary: MunicipalityDictionary? = null
+    ): AnalysisOutput {
+        val output = analyzeByKeywordInternal(query, municipality, learnedRules, dictionary)
+        return when (output) {
+            is AnalysisOutput.Resolved ->
+                if (output.result.decisionSource == DecisionSource.AI) {
+                    AnalysisOutput.Resolved(output.result.copy(decisionSource = DecisionSource.KEYWORD))
+                } else output
+            else -> output
+        }
+    }
+
+    fun analyzeByKeywordInternal(
+        query: String,
+        municipality: Municipality,
+        learnedRules: List<LearnedRule> = emptyList(),
+        dictionary: MunicipalityDictionary? = null
+    ): AnalysisOutput {
         // Learned rules (from past user corrections) have the highest priority
         findLearnedRule(query, learnedRules)?.let { rule ->
             return AnalysisOutput.Resolved(buildLearnedResult(query.trim(), rule, municipality))
+        }
+
+        // Official item dictionary comes before the heuristic keyword engine.
+        if (dictionary != null) {
+            ItemDictionary.find(query, dictionary)?.let { item ->
+                return AnalysisOutput.Resolved(buildDictionaryResult(item, dictionary, municipality))
+            }
         }
 
         val q = query.lowercase()
@@ -938,7 +1035,7 @@ class WasteClassifierEngine(
         }
     }
 
-    private fun parseAiResponse(jsonText: String, municipality: Municipality, learnedRules: List<LearnedRule> = emptyList()): AnalysisOutput? {
+    private fun parseAiResponse(jsonText: String, municipality: Municipality, learnedRules: List<LearnedRule> = emptyList(), municipalityRulesApplied: Boolean = false): AnalysisOutput? {
         try {
             val root = JSONObject(jsonText)
             val itemName = root.optString("itemName", "検出品目")
@@ -1078,7 +1175,9 @@ class WasteClassifierEngine(
                     isConfidenceHigh = score >= 80,
                     confidenceScore = score,
                     partsBreakdown = partsBreakdown,
-                    detectedTexts = detectedTexts
+                    detectedTexts = detectedTexts,
+                    decisionSource = DecisionSource.AI,
+                    municipalityRulesApplied = municipalityRulesApplied
                 )
 
                 // A learned rule (past user correction) for this item overrides the AI category
@@ -1092,7 +1191,8 @@ class WasteClassifierEngine(
                             confidenceScore = 100,
                             partsBreakdown = partsBreakdown,
                             detectedTexts = detectedTexts,
-                            isLearnedRule = true
+                            isLearnedRule = true,
+                            decisionSource = DecisionSource.LEARNED_RULE
                         )
                     )
                 }
@@ -1253,8 +1353,93 @@ class WasteClassifierEngine(
             sizeMaterialNotes = "前回の訂正から学習したルールで判定しました",
             isConfidenceHigh = true,
             confidenceScore = 100,
-            isLearnedRule = true
+            isLearnedRule = true,
+            decisionSource = DecisionSource.LEARNED_RULE
         )
+    }
+
+    /**
+     * Builds a verdict from an official item dictionary entry.
+     */
+    private fun buildDictionaryResult(
+        item: DictionaryItem,
+        dictionary: MunicipalityDictionary,
+        municipality: Municipality
+    ): SortingResult {
+        val sourceUrl = item.sourceUrl.ifBlank { dictionary.sourceUrl }
+        if (item.categoryId == "not_collected") {
+            return SortingResult(
+                itemName = item.name,
+                categoryName = "収集しないごみ（市では収集しません）",
+                categoryId = "not_collected",
+                colorHex = 0xFF8D6E63L,
+                municipalityName = municipality.name,
+                nextDateText = "市では収集しません",
+                daysRemainingText = "販売店・専門業者へ",
+                disposalAdvice = item.note.ifBlank { "販売店・専門業者に処理を依頼してください。詳しくは市の公式案内をご確認ください。" },
+                sizeMaterialNotes = "出典：${dictionary.sourceTitle}",
+                detectedTexts = listOf(item.name, "公式品目辞典"),
+                officialGuidePdfUrl = sourceUrl,
+                officialGuidePdfTitle = dictionary.sourceTitle,
+                decisionSource = DecisionSource.OFFICIAL_DICTIONARY,
+                dictionarySourceTitle = dictionary.sourceTitle,
+                dictionarySourceUrl = sourceUrl
+            )
+        }
+        val category = municipality.categories.firstOrNull { it.id == item.categoryId }
+            ?: fallbackCategory(item.categoryId)
+        val schedule = municipality.schedules.firstOrNull { it.categoryId == category.id }
+        val next = schedule?.getNextCollectionDate()
+        val nextDateText = when {
+            category.id == "small_appliance" -> "市役所・量販店等の回収BOX（開館中随時）"
+            next != null -> next.dateText + next.dayOfWeekText
+            else -> "スケジュール未登録"
+        }
+        val daysRemainingText = when {
+            category.id == "small_appliance" -> "常時持込可"
+            next != null -> next.daysRemainingText
+            else -> "-"
+        }
+        val advice = if (item.note.isNotBlank()) {
+            "【分別表の注意事項】${item.note}"
+        } else {
+            "${category.name}として、${category.containerType}で出してください。${category.generalRules}"
+        }
+        return SortingResult(
+            itemName = item.name,
+            categoryName = category.name,
+            categoryId = category.id,
+            colorHex = category.colorHex,
+            municipalityName = municipality.name,
+            nextDateText = nextDateText,
+            daysRemainingText = daysRemainingText,
+            disposalAdvice = advice,
+            sizeMaterialNotes = "出典：${dictionary.sourceTitle}",
+            requiresReservation = category.id == "oversized",
+            isConfidenceHigh = true,
+            confidenceScore = 100,
+            detectedTexts = listOf(item.name, "公式品目辞典"),
+            officialGuidePdfUrl = sourceUrl,
+            officialGuidePdfTitle = dictionary.sourceTitle,
+            decisionSource = DecisionSource.OFFICIAL_DICTIONARY,
+            dictionarySourceTitle = dictionary.sourceTitle,
+            dictionarySourceUrl = sourceUrl
+        )
+    }
+
+    /** Falls back to the shared category definitions when the municipality lacks the category. */
+    private fun fallbackCategory(categoryId: String): WasteCategory {
+        return when (categoryId) {
+            "burnable" -> MunicipalityData.CAT_BURNABLE
+            "plastic" -> MunicipalityData.CAT_PLASTIC
+            "bottle_can" -> MunicipalityData.CAT_BOTTLE_CAN
+            "paper" -> MunicipalityData.CAT_PAPER
+            "non_burnable" -> MunicipalityData.CAT_NON_BURNABLE
+            "oversized" -> MunicipalityData.CAT_OVERSIZED
+            "hazardous" -> MunicipalityData.CAT_HAZARDOUS
+            "small_appliance" -> MunicipalityData.CAT_SMALL_APPLIANCE
+            else -> MunicipalityData.CAT_BURNABLE
+        }
     }
 
     companion object {
@@ -1295,7 +1480,8 @@ class WasteClassifierEngine(
             daysRemainingText = daysRemainingText,
             disposalAdvice = customAdvice ?: "${category.name}として自治体指定の袋または回収場所へ出してください。",
             sizeMaterialNotes = "ユーザーによる訂正・手動指定の分別ルール",
-            requiresReservation = category.id == "oversized"
+            requiresReservation = category.id == "oversized",
+            decisionSource = DecisionSource.MANUAL
         )
     }
 }

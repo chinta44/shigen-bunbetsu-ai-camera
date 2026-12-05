@@ -3,10 +3,20 @@
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-blue.svg)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose%20M3-brightgreen.svg)](https://developer.android.com/jetpack/compose)
-[![Version](https://img.shields.io/badge/Version-v1.5.0-orange.svg)](https://github.com/)
+[![Version](https://img.shields.io/badge/Version-v1.6.0-orange.svg)](https://github.com/)
 
 カメラで撮影した写真や商品のバーコードから、お住まいの自治体ルールに応じた正しいゴミ・資源の分別区分を瞬時に判定・案内する Android アプリケーションです。  
 自治体ごとの分別基準、公式分別早見表PDFの直接照合、収集カレンダー、指定ごみ袋・粗大ごみ処理シールの実物見本写真ガイド、リサイクル回収拠点案内、GitHub Releases 自動アップデート機能を搭載しています。
+
+---
+
+### 📚 v1.6.0 アップデートの変更点（2026-12-06）
+1. **公式品目辞典（愛西市）＆端末内OCR先読み**
+   - 自治体ごとの公式品目辞典をJSONデータで内蔵できる基盤を追加し、愛西市の公式「家庭ごみ分別表」から起こした品目データを同梱。判定の照合順は「学習ルール → 公式辞典 → キーワードルール → AI」で、辞典で決まった場合は出典を表示します。
+   - 撮影写真を端末内OCR（ML Kit）で先読みし、辞典等で確信できる場合はAIを待たず即時判定。結果画面には判定根拠（学習／公式辞典／キーワード／バーコード／AI）を常時表示します。
+2. **バックアップ／復元・通知「出した」ボタン・ウィジェット**
+   - 学習ルール・判定履歴・設定をJSONファイルへ書き出し／読み込み可能に（APIキーは含みません）。
+   - 収集日前日通知に「出した」ボタンを追加。ホーム画面ウィジェットで次の収集日も確認できます。
 
 ---
 

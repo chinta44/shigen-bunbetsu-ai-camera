@@ -9,10 +9,24 @@ data class VersionRelease(
 )
 
 object AppVersionManager {
-    const val CURRENT_VERSION_NAME = "1.5.0"
-    const val CURRENT_VERSION_CODE = 21
+    const val CURRENT_VERSION_NAME = "1.6.0"
+    const val CURRENT_VERSION_CODE = 22
 
     val VERSION_HISTORY: List<VersionRelease> = listOf(
+        VersionRelease(
+            versionName = "1.6.0",
+            versionCode = 22,
+            releaseDate = "2026-12-06",
+            title = "公式品目辞典・端末内OCR先読み・バックアップ・ウィジェット",
+            changes = listOf(
+                "【公式品目辞典】自治体ごとの公式品目辞典をデータとして内蔵できる基盤を追加し、愛西市の公式「家庭ごみ分別表」から起こした品目データを同梱。学習ルールに次ぐ優先順位で照合し、ヒットした場合は出典（市の分別表）を結果画面に表示",
+                "【端末内OCR先読み】撮影した写真の文字を端末内OCR（ML Kit）で先読みし、学習ルール・公式辞典・キーワードルールで即時判定できる場合はAIを待たずに結果を表示（結果画面から「AIで詳しく判定」も可能）。ヒットしない場合はOCR文字をAI判定のヒントとして活用",
+                "【判定根拠バッジ】結果画面に、判定が学習／公式辞典／キーワード／バーコード／AIのどの経路で決まったかを常時表示。AI判定の場合は自治体ルールの適用有無も表示",
+                "【バックアップ／復元】学習ルール・判定履歴・設定をJSONファイルへ書き出し／読み込み可能に（APIキーは含みません）",
+                "【収集日前日通知の改善】通知に「出した」ボタンを追加し、押した品目を以降の通知対象から除外",
+                "【ホーム画面ウィジェット】選択中の自治体の「次の収集（区分・日付・あと何日）」を表示するウィジェットを追加"
+            )
+        ),
         VersionRelease(
             versionName = "1.5.0",
             versionCode = 21,

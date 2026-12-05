@@ -38,7 +38,8 @@ class GeminiWasteService {
         oversizedThresholdCm: Int,
         customApiKey: String? = null,
         targetItemHint: String? = null,
-        municipalityRulesText: String? = null
+        municipalityRulesText: String? = null,
+        ocrHintText: String? = null
     ): WasteAiAnalysisResult = withContext(Dispatchers.IO) {
         val apiKey = if (!customApiKey.isNullOrBlank()) customApiKey.trim() else getPresetApiKey()
         if (apiKey.isBlank() || apiKey == "MY_GEMINI_API_KEY") {
@@ -83,6 +84,8 @@ class GeminiWasteService {
                 - 医薬品・化粧品容器：残液は紙に吸わせて【可燃ごみ】、ボトル本体は素材に応じて分別
 
                 ${if (!municipalityRulesText.isNullOrBlank()) "$municipalityRulesText\n\n上記の自治体公式ルールがある場合は、先に挙げた一般基準より優先して適用し、categoryHint は上記の区分定義にある区分名から選んでください。" else ""}
+
+                ${if (!ocrHintText.isNullOrBlank()) "【端末内OCRで先読みした文字（参考情報）】\n${ocrHintText.take(600)}\n上記の文字が画像内の印字・ラベルと一致する場合は、品名特定の参考にしてください。" else ""}
 
                 もし材質や大きさによって自治体の分別区分が分かれる場合は「isAmbiguous: true」とし、ユーザーに尋ねるべき追加質問を1〜2個生成してください。
 

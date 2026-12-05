@@ -16,7 +16,9 @@ data class ScanHistoryEntity(
     val disposalAdvice: String,
     val nextDateText: String,
     val daysRemainingText: String,
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = System.currentTimeMillis(),
+    val disposed: Boolean = false, // true once the user marked the item as put out (notification action)
+    val decisionSource: String = "" // DecisionSource name that produced this verdict
 )
 
 @Entity(tableName = "app_config")

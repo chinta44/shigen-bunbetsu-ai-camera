@@ -14,6 +14,12 @@ interface ScanHistoryDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: ScanHistoryEntity): Long
 
+    @Query("SELECT * FROM scan_history ORDER BY timestamp DESC")
+    suspend fun getAllHistoryList(): List<ScanHistoryEntity>
+
+    @Query("UPDATE scan_history SET disposed = 1 WHERE id IN (:ids)")
+    suspend fun markDisposed(ids: List<Long>)
+
     @Query("DELETE FROM scan_history WHERE id = :id")
     suspend fun deleteById(id: Long)
 
@@ -37,6 +43,9 @@ interface LearnedRuleDao {
 
     @Query("SELECT * FROM learned_rules WHERE municipalityId = :municipalityId ORDER BY updatedAt DESC")
     suspend fun getForMunicipality(municipalityId: String): List<LearnedRuleEntity>
+
+    @Query("SELECT * FROM learned_rules ORDER BY updatedAt DESC")
+    suspend fun getAllRulesList(): List<LearnedRuleEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: LearnedRuleEntity): Long

@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [ScanHistoryEntity::class, AppConfigEntity::class, CustomMunicipalityEntity::class, LearnedRuleEntity::class], version = 4, exportSchema = false)
+@Database(entities = [ScanHistoryEntity::class, AppConfigEntity::class, CustomMunicipalityEntity::class, LearnedRuleEntity::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun scanHistoryDao(): ScanHistoryDao
     abstract fun appConfigDao(): AppConfigDao

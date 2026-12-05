@@ -333,7 +333,9 @@ fun MainScreen(viewModel: GarbageViewModel) {
                     onToggleCollectionReminder = { viewModel.toggleCollectionReminder() },
                     targetItemHint = targetItemHint,
                     onTargetItemHintChanged = { viewModel.setTargetItemHint(it) },
-                    onClearImage = { viewModel.clearCurrentBitmap() }
+                    onClearImage = { viewModel.clearCurrentBitmap() },
+                    onExportBackup = { uri -> viewModel.exportBackup(uri) },
+                    onImportBackup = { uri -> viewModel.importBackup(uri) }
                 )
                 1 -> CalendarScreen(
                     municipality = currentMunicipality,
@@ -392,6 +394,9 @@ fun MainScreen(viewModel: GarbageViewModel) {
             },
             onManuallySetCategory = { itemName, categoryId ->
                 viewModel.manuallySetCategory(itemName, categoryId)
+            },
+            onRequestAiDetail = {
+                viewModel.reanalyzeWithAi()
             }
         )
     }

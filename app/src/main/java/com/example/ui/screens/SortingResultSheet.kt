@@ -1,6 +1,9 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.DesignatedBagProvider
 import com.example.data.model.DropoffCategory
+import com.example.data.model.DecisionSource
 import com.example.data.model.Municipality
 import com.example.data.model.SortingResult
 import com.example.ui.components.OfficialMunicipalityPdfCard
@@ -65,7 +70,9 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.FilterChip
@@ -85,7 +92,8 @@ fun SortingResultSheet(
     onViewCalendar: () -> Unit,
     onViewRecycleMap: (DropoffCategory?) -> Unit = {},
     onCorrectItemName: (String) -> Unit = {},
-    onManuallySetCategory: (itemName: String, categoryId: String) -> Unit = { _, _ -> }
+    onManuallySetCategory: (itemName: String, categoryId: String) -> Unit = { _, _ -> },
+    onRequestAiDetail: () -> Unit = {}
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dropoffCat = DropoffCategory.fromCategoryIdOrKeyword(result.categoryId, result.itemName + " " + result.disposalAdvice)
@@ -345,6 +353,95 @@ fun SortingResultSheet(
                         )
                     }
                 }
+            }
+
+            // Decision Source Badge (always shown: which route produced this verdict)
+            if (result.decisionSource == DecisionSource.OFFICIAL_DICTIONARY) {
+                val dictContext = LocalContext.current
+                Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("dictionary_source_banner")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MenuBook,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "判定根拠：公式品目辞典（${result.dictionarySourceTitle ?: "市の分別表"}）",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                            if (!result.dictionarySourceUrl.isNullOrBlank()) {
+                                Text(
+                                    text = "出典（公式PDF）を開く",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.clickable {
+                                        try {
+                                            dictContext.startActivity(
+                                                Intent(Intent.ACTION_VIEW, Uri.parse(result.dictionarySourceUrl))
+                                            )
+                                        } catch (_: Exception) {
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+            } else if (!result.isLearnedRule) {
+                val sourceLabel = when (result.decisionSource) {
+                    DecisionSource.KEYWORD -> "判定根拠：キーワードルール（オフライン判定）"
+                    DecisionSource.BARCODE -> "判定根拠：バーコード商品データ"
+                    DecisionSource.AI -> if (result.municipalityRulesApplied) {
+                        "判定根拠：AI判定（${result.municipalityName}の公式ルールを適用）"
+                    } else {
+                        "判定根拠：AI判定"
+                    }
+                    DecisionSource.CLARIFICATION -> "判定根拠：追加質問への回答"
+                    DecisionSource.MANUAL -> "判定根拠：手動で指定"
+                    else -> "判定根拠：AI判定"
+                }
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("decision_source_badge")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = sourceLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
             }
 
             // Classification Verdict Card
@@ -861,6 +958,24 @@ fun SortingResultSheet(
                         }
                     }
                 }
+            }
+
+            // Instant local verdicts can be re-checked in detail by AI
+            if (result.canRequestAiDetail) {
+                OutlinedButton(
+                    onClick = {
+                        onDismiss()
+                        onRequestAiDetail()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("request_ai_detail_button")
+                ) {
+                    Icon(imageVector = Icons.Default.SmartToy, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("AIで詳しく判定する")
+                }
+                Spacer(modifier = Modifier.height(10.dp))
             }
 
             // Bottom action buttons

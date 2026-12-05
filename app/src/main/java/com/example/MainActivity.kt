@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.data.reminder.CollectionReminderScheduler
+import com.example.widget.NextCollectionWidgetProvider
+import com.example.widget.WidgetUpdateScheduler
 import com.example.ui.screens.MainScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.viewmodel.GarbageViewModel
@@ -20,6 +22,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Schedule the daily collection-eve reminder check (~19:00)
         CollectionReminderScheduler.schedule(this)
+        // Schedule the daily home-screen widget refresh and refresh it now
+        WidgetUpdateScheduler.schedule(this)
+        NextCollectionWidgetProvider.refreshAsync(this)
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {

@@ -72,7 +72,7 @@ class CollectionReminderWorker(
             val prevDate = previousCollectionDate(validSchedules, tomorrow) ?: tomorrow.minusDays(7)
             val windowStartMs = prevDate.atStartOfDay(zone).toInstant().toEpochMilli()
             val pendingItems = history.filter {
-                it.categoryId == categoryId && it.timestamp >= windowStartMs && it.timestamp < tomorrowStartMs
+                it.categoryId == categoryId && !it.disposed && it.timestamp >= windowStartMs && it.timestamp < tomorrowStartMs
             }
             if (pendingItems.isEmpty()) return@forEach
 
@@ -92,6 +92,18 @@ class CollectionReminderWorker(
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
+            // "出した" action: marks these items as put out so they are excluded
+            // from future reminder notifications.
+            val disposedIntent = Intent(context, DisposalMarkReceiver::class.java).apply {
+                action = DisposalMarkReceiver.ACTION_MARK_DISPOSED
+                putExtra(DisposalMarkReceiver.EXTRA_HISTORY_IDS, pendingItems.map { it.id }.toLongArray())
+                putExtra(DisposalMarkReceiver.EXTRA_NOTIFICATION_ID, categoryId.hashCode())
+            }
+            val disposedPendingIntent = PendingIntent.getBroadcast(
+                context, categoryId.hashCode(), disposedIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("明日は${category.shortName}の収集日です（${municipality.name}）")
@@ -99,6 +111,7 @@ class CollectionReminderWorker(
                 .setStyle(NotificationCompat.BigTextStyle().bigText("今週判定した $namesText を出せます。朝の収集時間までに出してください。"))
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
+                .addAction(android.R.drawable.ic_menu_save, "出した", disposedPendingIntent)
                 .build()
 
             try {

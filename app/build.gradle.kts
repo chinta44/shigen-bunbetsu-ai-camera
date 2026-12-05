@@ -17,8 +17,8 @@ android {
     applicationId = "com.aistudio.gomi.bunbetsu"
     minSdk = 24
     targetSdk = 36
-    versionCode = 21
-    versionName = "1.5.0"
+    versionCode = 22
+    versionName = "1.6.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -110,6 +110,8 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   implementation(libs.androidx.work.runtime.ktx)
+  implementation(libs.mlkit.text.recognition)
+  implementation(libs.mlkit.text.recognition.japanese)
   implementation(libs.coil.compose)
   implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)

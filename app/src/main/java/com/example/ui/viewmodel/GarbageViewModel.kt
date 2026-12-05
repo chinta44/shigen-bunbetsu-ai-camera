@@ -12,7 +12,9 @@ import com.example.data.local.LearnedRuleEntity
 import com.example.data.local.ScanHistoryEntity
 import com.example.data.model.ClarificationQuestion
 import com.example.data.model.Municipality
+import android.net.Uri
 import com.example.data.model.SortingResult
+import com.example.data.ocr.OcrTextRecognizer
 import com.example.data.repository.GarbageRepository
 import com.example.data.repository.MunicipalityData
 import com.example.data.reminder.CollectionReminderScheduler
@@ -339,32 +341,104 @@ class GarbageViewModel(application: Application) : AndroidViewModel(application)
 
         viewModelScope.launch {
             val municipality = currentMunicipality.value
+            // On-device OCR pre-read (before any Gemini call)
+            val ocrText = try {
+                OcrTextRecognizer.recognize(bitmap)
+            } catch (_: Exception) {
+                ""
+            }
+            _lastOcrText = ocrText
             val output = repository.analyzeWaste(
                 bitmap = bitmap,
                 keyword = null,
                 municipality = municipality,
-                targetItemHint = effectiveHint
+                targetItemHint = effectiveHint,
+                ocrText = ocrText.ifBlank { null }
             )
             _isAnalyzing.value = false
+            handleAnalysisOutput(output)
+        }
+    }
 
-            when (output) {
-                is WasteClassifierEngine.AnalysisOutput.Resolved -> {
-                    _activeResult.value = output.result
-                    repository.saveToHistory(output.result)
-                    feedbackManager.playResultFeedback(isHapticsEnabled.value, isSoundEnabled.value)
-                }
-                is WasteClassifierEngine.AnalysisOutput.NeedsClarification -> {
-                    _pendingClarification.value = ClarificationState(
-                        itemName = output.itemName,
-                        note = output.initialNote,
-                        questions = output.questions,
-                        answers = emptyMap()
-                    )
-                    feedbackManager.playResultFeedback(isHapticsEnabled.value, isSoundEnabled.value)
-                }
-                is WasteClassifierEngine.AnalysisOutput.Error -> {
-                    _statusNotification.value = "判定に失敗しました: ${output.message}"
-                }
+    private var _lastOcrText: String = ""
+
+    /**
+     * Re-runs the current photo through Gemini for a detailed verdict,
+     * skipping the instant local routes (used from an OCR/dictionary/keyword
+     * instant result's "AIで詳しく判定" action).
+     */
+    fun reanalyzeWithAi() {
+        val bitmap = _currentBitmap.value ?: return
+        _isAnalyzing.value = true
+        _activeResult.value = null
+        _pendingClarification.value = null
+        viewModelScope.launch {
+            val municipality = currentMunicipality.value
+            val output = repository.analyzeWaste(
+                bitmap = bitmap,
+                keyword = null,
+                municipality = municipality,
+                targetItemHint = _targetItemHint.value.trim().ifBlank { null },
+                ocrText = _lastOcrText.ifBlank { null },
+                forceAi = true
+            )
+            _isAnalyzing.value = false
+            handleAnalysisOutput(output)
+        }
+    }
+
+    private suspend fun handleAnalysisOutput(output: WasteClassifierEngine.AnalysisOutput) {
+        when (output) {
+            is WasteClassifierEngine.AnalysisOutput.Resolved -> {
+                _activeResult.value = output.result
+                repository.saveToHistory(output.result)
+                feedbackManager.playResultFeedback(isHapticsEnabled.value, isSoundEnabled.value)
+            }
+            is WasteClassifierEngine.AnalysisOutput.NeedsClarification -> {
+                _pendingClarification.value = ClarificationState(
+                    itemName = output.itemName,
+                    note = output.initialNote,
+                    questions = output.questions,
+                    answers = emptyMap()
+                )
+                feedbackManager.playResultFeedback(isHapticsEnabled.value, isSoundEnabled.value)
+            }
+            is WasteClassifierEngine.AnalysisOutput.Error -> {
+                _statusNotification.value = "判定に失敗しました: ${output.message}"
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Backup / restore via the Storage Access Framework
+    // ------------------------------------------------------------------
+
+    fun exportBackup(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val json = repository.exportBackupJson()
+                val resolver = getApplication<Application>().contentResolver
+                resolver.openOutputStream(uri)?.use { out ->
+                    out.write(json.toByteArray(Charsets.UTF_8))
+                } ?: throw IllegalStateException("ファイルを開けませんでした")
+                _statusNotification.value = "バックアップを書き出しました（学習ルール・履歴・設定）"
+            } catch (e: Exception) {
+                _statusNotification.value = "バックアップの書き出しに失敗しました: ${e.message}"
+            }
+        }
+    }
+
+    fun importBackup(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val resolver = getApplication<Application>().contentResolver
+                val json = resolver.openInputStream(uri)?.use { input ->
+                    input.readBytes().toString(Charsets.UTF_8)
+                } ?: throw IllegalStateException("ファイルを開けませんでした")
+                val result = repository.importBackupJson(json)
+                _statusNotification.value = "復元しました（学習ルール ${result.learnedRules}件・履歴 ${result.historyItems}件・AI生成自治体 ${result.customMunicipalities}件）"
+            } catch (e: Exception) {
+                _statusNotification.value = "バックアップの復元に失敗しました: ${e.message}"
             }
         }
     }

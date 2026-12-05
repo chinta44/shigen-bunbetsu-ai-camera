@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">ゴミ分別</string>
+    <string name="widget_description">選択中の自治体の次の収集日（区分・あと何日）を表示します</string>
 </resources>

@@ -149,7 +149,9 @@ fun ScanScreen(
     onToggleCollectionReminder: () -> Unit = {},
     targetItemHint: String = "",
     onTargetItemHintChanged: (String) -> Unit = {},
-    onClearImage: () -> Unit = {}
+    onClearImage: () -> Unit = {},
+    onExportBackup: (Uri) -> Unit = {},
+    onImportBackup: (Uri) -> Unit = {}
 ) {
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -233,6 +235,18 @@ fun ScanScreen(
     }
 
     // Camera permission request launcher
+    // Backup / restore file pickers (Storage Access Framework, no extra permissions)
+    val backupExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) onExportBackup(uri)
+    }
+    val backupImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) onImportBackup(uri)
+    }
+
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
@@ -604,6 +618,51 @@ fun ScanScreen(
                         },
                         modifier = Modifier.testTag("toggle_collection_reminder_chip")
                     )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Backup / Restore (learned rules, history, settings)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            RoundedCornerShape(10.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "データのバックアップ",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "学習ルール・判定履歴・設定をJSONファイルに保存／復元できます（APIキーは含まれません）",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Row {
+                        OutlinedButton(
+                            onClick = { backupExportLauncher.launch("shigen-bunbetsu-backup.json") },
+                            modifier = Modifier.testTag("backup_export_button")
+                        ) {
+                            Text("書き出し", fontSize = 11.sp)
+                        }
+                        Spacer(modifier = Modifier.width(6.dp))
+                        OutlinedButton(
+                            onClick = { backupImportLauncher.launch(arrayOf("application/json")) },
+                            modifier = Modifier.testTag("backup_import_button")
+                        ) {
+                            Text("復元", fontSize = 11.sp)
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))

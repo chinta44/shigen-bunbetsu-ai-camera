@@ -171,6 +171,20 @@ data class WastePartItem(
 )
 
 /**
+ * Which route produced a sorting verdict. Shown as a badge on the result sheet
+ * so the user can always see the basis of the decision.
+ */
+enum class DecisionSource {
+    LEARNED_RULE,        // past user correction
+    OFFICIAL_DICTIONARY, // official municipality item dictionary (bundled data)
+    KEYWORD,             // offline keyword rule engine
+    BARCODE,             // barcode product database
+    AI,                  // Gemini image analysis
+    CLARIFICATION,       // resolved from follow-up questions
+    MANUAL               // user specified the category directly
+}
+
+/**
  * Final Sorting Verdict
  */
 data class SortingResult(
@@ -190,7 +204,12 @@ data class SortingResult(
     val detectedTexts: List<String> = emptyList(),
     val officialGuidePdfUrl: String? = null,
     val officialGuidePdfTitle: String? = null,
-    val isLearnedRule: Boolean = false // true when the verdict came from a learned rule (past user correction)
+    val isLearnedRule: Boolean = false, // true when the verdict came from a learned rule (past user correction)
+    val decisionSource: DecisionSource = DecisionSource.AI,
+    val municipalityRulesApplied: Boolean = false, // for AI verdicts: municipality rules were embedded in the prompt
+    val dictionarySourceTitle: String? = null, // for dictionary verdicts: official source title
+    val dictionarySourceUrl: String? = null, // for dictionary verdicts: official source URL
+    val canRequestAiDetail: Boolean = false // true when an instant local verdict was given for a photo and AI detail is available
 )
 
 /**

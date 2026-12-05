@@ -3,6 +3,7 @@ package com.example.data.barcode
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import com.example.data.model.CollectionSchedule
+import com.example.data.model.DecisionSource
 import com.example.data.model.Municipality
 import com.example.data.model.NextDateInfo
 import com.example.data.model.SortingResult
@@ -198,7 +199,8 @@ object BarcodeScannerHelper {
             disposalAdvice = detailedAdvice,
             sizeMaterialNotes = "部位ごとに材質が異なります（${product.parts.joinToString(" / ") { "${it.partName}: ${it.material}" }}）。",
             requiresReservation = false,
-            isConfidenceHigh = true
+            isConfidenceHigh = true,
+            decisionSource = DecisionSource.BARCODE
         )
 
         return BarcodeAnalysisResult(

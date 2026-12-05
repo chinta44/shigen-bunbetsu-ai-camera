@@ -10,9 +10,11 @@ import com.example.data.local.AppDatabase
 import com.example.data.local.CustomMunicipalityEntity
 import com.example.data.local.LearnedRuleEntity
 import com.example.data.local.ScanHistoryEntity
+import com.example.data.dictionary.ItemDictionary
 import com.example.data.location.LocationHelper
 import com.example.data.model.CollectionSchedule
 import com.example.data.model.DropoffCategory
+import com.example.data.model.DecisionSource
 import com.example.data.model.LearnedRule
 import com.example.data.model.Municipality
 import com.example.data.model.RecycleSpot
@@ -143,7 +145,9 @@ class GarbageRepository(
         keyword: String?,
         municipality: Municipality,
         customApiKey: String? = null,
-        targetItemHint: String? = null
+        targetItemHint: String? = null,
+        ocrText: String? = null,
+        forceAi: Boolean = false
     ): WasteClassifierEngine.AnalysisOutput {
         val key = if (!customApiKey.isNullOrBlank()) {
             customApiKey
@@ -153,7 +157,8 @@ class GarbageRepository(
         val learnedRules = learnedRuleDao.getForMunicipality(municipality.id).map {
             LearnedRule(keyword = it.keyword, itemName = it.itemName, categoryId = it.categoryId, municipalityId = it.municipalityId)
         }
-        return classifierEngine.analyzeImage(bitmap, municipality, keyword, key, targetItemHint, learnedRules)
+        val dictionary = ItemDictionary.load(context, municipality.id)
+        return classifierEngine.analyzeImage(bitmap, municipality, keyword, key, targetItemHint, learnedRules, ocrText, forceAi, dictionary)
     }
 
     /**
@@ -202,6 +207,7 @@ class GarbageRepository(
         answers: Map<String, String>
     ): SortingResult {
         return classifierEngine.resolveAnswers(itemName, municipality, answers)
+            .copy(decisionSource = DecisionSource.CLARIFICATION)
     }
 
     suspend fun saveToHistory(result: SortingResult) {
@@ -213,9 +219,153 @@ class GarbageRepository(
             municipalityName = result.municipalityName,
             disposalAdvice = result.disposalAdvice,
             nextDateText = result.nextDateText,
-            daysRemainingText = result.daysRemainingText
+            daysRemainingText = result.daysRemainingText,
+            decisionSource = result.decisionSource.name
         )
         historyDao.insert(entity)
+    }
+
+    /** Marks history items as put out (from the collection-eve notification action). */
+    suspend fun markHistoryDisposed(ids: List<Long>) {
+        if (ids.isNotEmpty()) historyDao.markDisposed(ids)
+    }
+
+    // ------------------------------------------------------------------
+    // Backup / restore (JSON). The Gemini API key is intentionally NOT
+    // included: it is a personal credential and stays on the device.
+    // ------------------------------------------------------------------
+
+    data class BackupImportResult(val learnedRules: Int, val historyItems: Int, val customMunicipalities: Int)
+
+    suspend fun exportBackupJson(): String {
+        val root = JSONObject()
+        root.put("app", "shigen-bunbetsu-ai-camera")
+        root.put("backupVersion", 1)
+        root.put("exportedAt", System.currentTimeMillis())
+
+        val rules = JSONArray()
+        learnedRuleDao.getAllRulesList().forEach { e ->
+            rules.put(JSONObject().apply {
+                put("keyword", e.keyword); put("itemName", e.itemName)
+                put("categoryId", e.categoryId); put("categoryName", e.categoryName)
+                put("municipalityId", e.municipalityId); put("municipalityName", e.municipalityName)
+                put("createdAt", e.createdAt); put("updatedAt", e.updatedAt)
+            })
+        }
+        root.put("learnedRules", rules)
+
+        val history = JSONArray()
+        historyDao.getAllHistoryList().forEach { e ->
+            history.put(JSONObject().apply {
+                put("itemName", e.itemName); put("categoryName", e.categoryName)
+                put("categoryId", e.categoryId); put("colorHex", e.colorHex)
+                put("municipalityName", e.municipalityName); put("disposalAdvice", e.disposalAdvice)
+                put("nextDateText", e.nextDateText); put("daysRemainingText", e.daysRemainingText)
+                put("timestamp", e.timestamp); put("disposed", e.disposed)
+                put("decisionSource", e.decisionSource)
+            })
+        }
+        root.put("history", history)
+
+        val customs = JSONArray()
+        customMunicipalityDao.getAllCustomMunicipalities().firstOrNull().orEmpty().forEach { e ->
+            customs.put(JSONObject().apply {
+                put("id", e.id); put("name", e.name); put("prefecture", e.prefecture)
+                put("district", e.district); put("oversizedThresholdCm", e.oversizedThresholdCm)
+                put("plasticRuleNotes", e.plasticRuleNotes); put("schedulesJson", e.schedulesJson)
+                put("categoriesJson", e.categoriesJson)
+                put("officialGuidePdfUrl", e.officialGuidePdfUrl ?: JSONObject.NULL)
+                put("officialGuidePdfTitle", e.officialGuidePdfTitle ?: JSONObject.NULL)
+                put("officialWebUrl", e.officialWebUrl ?: JSONObject.NULL)
+                put("createdAt", e.createdAt)
+            })
+        }
+        root.put("customMunicipalities", customs)
+
+        val settings = JSONObject()
+        listOf("selected_municipality_id", "collection_reminder_enabled", "haptics_enabled", "sound_enabled").forEach { key ->
+            configDao.getConfig(key).firstOrNull()?.let { settings.put(key, it.value) }
+        }
+        root.put("settings", settings)
+        return root.toString(2)
+    }
+
+    suspend fun importBackupJson(jsonText: String): BackupImportResult {
+        val root = JSONObject(jsonText)
+        var rules = 0
+        var historyCount = 0
+        var customs = 0
+
+        root.optJSONArray("learnedRules")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                learnedRuleDao.insert(
+                    LearnedRuleEntity(
+                        keyword = o.optString("keyword"),
+                        itemName = o.optString("itemName"),
+                        categoryId = o.optString("categoryId"),
+                        categoryName = o.optString("categoryName"),
+                        municipalityId = o.optString("municipalityId"),
+                        municipalityName = o.optString("municipalityName"),
+                        createdAt = o.optLong("createdAt", System.currentTimeMillis()),
+                        updatedAt = o.optLong("updatedAt", System.currentTimeMillis())
+                    )
+                )
+                rules++
+            }
+        }
+        root.optJSONArray("history")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                historyDao.insert(
+                    ScanHistoryEntity(
+                        itemName = o.optString("itemName"),
+                        categoryName = o.optString("categoryName"),
+                        categoryId = o.optString("categoryId"),
+                        colorHex = o.optLong("colorHex"),
+                        municipalityName = o.optString("municipalityName"),
+                        disposalAdvice = o.optString("disposalAdvice"),
+                        nextDateText = o.optString("nextDateText"),
+                        daysRemainingText = o.optString("daysRemainingText"),
+                        timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                        disposed = o.optBoolean("disposed", false),
+                        decisionSource = o.optString("decisionSource")
+                    )
+                )
+                historyCount++
+            }
+        }
+        root.optJSONArray("customMunicipalities")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                customMunicipalityDao.insert(
+                    CustomMunicipalityEntity(
+                        id = o.optString("id"),
+                        name = o.optString("name"),
+                        prefecture = o.optString("prefecture"),
+                        district = o.optString("district"),
+                        oversizedThresholdCm = o.optInt("oversizedThresholdCm", 50),
+                        plasticRuleNotes = o.optString("plasticRuleNotes"),
+                        schedulesJson = o.optString("schedulesJson"),
+                        categoriesJson = o.optString("categoriesJson"),
+                        officialGuidePdfUrl = if (o.isNull("officialGuidePdfUrl")) null else o.optString("officialGuidePdfUrl").ifBlank { null },
+                        officialGuidePdfTitle = if (o.isNull("officialGuidePdfTitle")) null else o.optString("officialGuidePdfTitle").ifBlank { null },
+                        officialWebUrl = if (o.isNull("officialWebUrl")) null else o.optString("officialWebUrl").ifBlank { null },
+                        createdAt = o.optLong("createdAt", System.currentTimeMillis())
+                    )
+                )
+                customs++
+            }
+        }
+        root.optJSONObject("settings")?.let { settings ->
+            val keys = settings.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                if (key == "gemini_api_key") continue // never restore credentials from a file
+                configDao.setConfig(AppConfigEntity(key, settings.optString(key)))
+            }
+        }
+        return BackupImportResult(rules, historyCount, customs)
     }
 
     suspend fun deleteHistory(id: Long) {

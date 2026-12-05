@@ -1,0 +1,3059 @@
+{
+ "cityId": "aisai",
+ "cityName": "愛西市",
+ "sourceTitle": "愛西市 家庭ごみ分別表",
+ "sourceUrl": "https://www.city.aisai.lg.jp/0000017270.html",
+ "items": [
+  {
+   "name": "アイス枕（保冷剤）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アイロン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アイロン台",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アコーディオンカーテン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アタッシュケース",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "油吸収剤・固化剤（食品用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "網戸（建築廃材を除く）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "1点に1枚の粗大ごみシールを貼る。合計5点まで。建築廃材の場合は専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アルバム",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アルミ箔",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アルミ箔の芯",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "安全靴",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アンテナ（テレビ・BS・CS）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "アンプ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "一輪車のタイヤ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "イヤホン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "医療系廃棄物",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "衣類乾燥機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "植木鉢（陶器）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "植木鉢（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "ウォータークーラー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "ウォーターサーバー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "腕時計",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "石",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "環境課へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "石うす",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "環境課へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "衣装ケース（ダンボール製・紙製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "いす（木製・布製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "板・木くず（長さ40cm以下（建築廃材を除く））",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "建築廃材の場合は専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "板・木くず（長さ41cm以上2m以下（建築廃材を除く））",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "建築廃材の場合は専門業者に依頼。1人で持てる程度にひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "一輪車（遊具）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "エアコン（クーラー）（室外機含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "エアロバイク",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "絵の具のチューブ（アルミ製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "中身を使い切る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "LED照明",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "LEDライト（電池式）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池を抜くこと。小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "エレキギター",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "エレクトーン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "エンジンオイル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "延長コード・電気コード",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "鉛筆削り",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/14.pdf"
+  },
+  {
+   "name": "おもちゃ類（紙製・木製・布製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "おもちゃ類（金属製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "オルガン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "温水器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "温度計",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池は取り除く。水銀入りのものは環境課（開庁時間内）までお持ちください",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カーテン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "指定袋に入れば可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カーテンレール",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "長さ2m以下",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カーボン紙",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "貝殻",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "介護用ベッド（電動ベッド）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "懐中電灯",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カイロ（使いきりタイプ）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "鏡（鏡台・姿見含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ。鏡台などで分かれる場合はそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "学習机・いす",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "机・いすそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "額縁（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "ガラスは外す P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "額縁（木製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "掛け軸",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "傘",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋から多少出ても可。指定袋の口はしっかり縛る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "傘立て（金属製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "傘立て（陶器製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "傘立て（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入ればプラごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "傘立て（木製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "加湿器・除湿器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "菓子の容器（紙製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "防水加工されているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カセット式ガスボンベ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "カン",
+   "categoryId": "bottle_can",
+   "note": "必ず穴をあけてキャップを取る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カセット（テープ）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カセット（テープのケース）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カセット（デッキ・ラジカセ）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "ガソリン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "かなづち（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "加熱式たばこ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "かばん（プラスチック製・ナイロン製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "花ビン（陶器・ガラス製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "紙おむつ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "汚物はトイレへ流す",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "カミソリ（刃を含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「カミソリ」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "紙パック（内側が銀色・汚れているもの）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "蚊帳（ナイロン製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入ればプラごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "ガラス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "軽石（浴室用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "革製品",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "瓦（かわら）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
+  },
+  {
+   "name": "生木",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ。長さ1.5m以下、直径20cm以下。1人で持てる程度にひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "木の枝・竹",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ。1人で持てる程度にひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "キーボード（楽器）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "キーホルダー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "義手・義足",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "環境課へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "ギター（木製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "着物",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "汚れているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "脚立",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "キャリーバッグ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "給湯器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "牛乳パック（内側が白色）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "洗って開いてからひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "教科書",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "金庫（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "空気入れ（自転車用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "空気清浄機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "クーラーボックス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "くぎ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「くぎ」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "草・花",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "土を落とす",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "草刈機（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "事業活動に伴うものは収集できません",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "薬（錠剤・カプセル等）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "口紅",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "靴（革製・布製・ビニール製・ゴム製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "ブーツ・運動靴・上履き等",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "靴（スパイクシューズ）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "スポーツ用スパイクシューズ等",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "蛍光管（器具）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "蛍光管（割れていないもの）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "有害ごみ",
+   "categoryId": "hazardous",
+   "note": "拠点回収",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "蛍光管（割れているもの）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "携帯電話",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "ゲーム機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "ゲームソフト（ディスク式CD・DVD）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "消しゴム",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "化粧品",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "液状・クリーム状のものは紙や布に吸収させる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "化粧品の容器（金属製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "化粧品の容器（ビン）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "化粧品の容器（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "下駄（げた）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "建築廃材",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "コーヒーメーカー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "こたつ（こたつ板含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "本体と天板をひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "コップ（紙製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "コップ（ガラス製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "粉ミルクの缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "カン",
+   "categoryId": "bottle_can",
+   "note": "中を洗う",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "ゴム製品",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "米の袋（紙製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "コルク栓",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "ゴルフクラブ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "クラブ1セット（14本）をひもでしばって1枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
+   "name": "サーフボード",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "長さ2m以下",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "酒パック（内側が銀色・汚れているもの）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "酒パック（内側が白色）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "洗って開いてからひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "座布団",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ。粗大ごみの場合は、5枚までをひもでしばって1枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "皿（ガラス製・陶器製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "サンダル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "ビーチサンダルはプラごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "三輪車",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "シーツ・敷きパット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "CD・MD（ケースを含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "CD・MDプレーヤー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "システムキッチン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "下着類",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "シップ剤",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "辞典・辞書",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "自転車",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "防犯登録は必ず解除。電動アシスト付き自転車の場合は、バッテリー部分を取り除きバッテリーは販売店・専門業者に依頼 P.5参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "自動車（部品含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "竹刀",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "芝刈り機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "バッテリーは外す",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "写真",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "写真のネガフィルム",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "シャンプー等の容器（詰替用パック含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "じゅうたん",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "朱肉",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "シュレッダー（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "食品用トレイ（色付発泡スチロール製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "食器洗い乾燥機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ。キッチン一体型は、販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "食器乾燥機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ。キッチン一体型は販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "人工芝",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "新聞（広告含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "水槽（金魚鉢を含むガラス製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "炊飯器（ガス・電気）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スーツケース（キャスター付）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スキー板（ストック含む）・スノーボード板",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "長さ2m以下",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スキーウェア・スノーボードウェア",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "汚れているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スキー靴・スノーボード靴",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スケート靴",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "すずり",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "ステレオ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "ストーブ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "灯油、電池は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "ストッキング",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "ストマ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "流出防止処置をする",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "砂時計",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スピーカー（単品）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スプリングマットレス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "2m以上でも可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "スプレー缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "カン",
+   "categoryId": "bottle_can",
+   "note": "必ず穴をあけてキャップを取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/17.pdf"
+  },
+  {
+   "name": "石膏ボード",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "接着剤",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "セメント",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗剤の容器（紙製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗剤の容器（プラスチック製・詰替え用パックを含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗濯機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "剪定ばさみ・高枝ばさみ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "長さが40cmを超えるものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "扇風機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗面器・桶（金属製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗面器・桶（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "洗面台",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "ぞうきん",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "掃除機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "台車（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "体重計・体脂肪計",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "耐熱ガラス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "耐熱ボウル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "タイヤチェーン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "たわし",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "タンス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "分かれる場合はそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "ダンボール",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "チャイルドシート",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "茶葉の缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "カン",
+   "categoryId": "bottle_can",
+   "note": "中を洗う",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "茶碗・食器（陶器・ガラス）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "注射器具",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "病院または薬局へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "チラシ（広告含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "机・テーブル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "分かれる場合はそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "漬物石",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "環境課へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "DVD（ケースを含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "ブルーレイディスクも含む",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "DVDプレーヤー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "ティッシュペーパー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "デジタルカメラ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池・バッテリーは取り除く。小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "鉄アレイ（ダンベル）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "テニスラケット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "テレビ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "テレビ台",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電気あんか",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "コードは束ねる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電気蚊取り器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "コードは束ねる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電気カーペット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋にはいらないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電気シェーバー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電気スタンド",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/18.pdf"
+  },
+  {
+   "name": "電話機（ファックスを含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "トイレ（タンク含む）・便器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "自己搬入に限る P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "陶器類",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "灯油",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "灯油容器（ポリタンク）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "灯油は空にする。指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "トースター",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "時計",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池は取り除く。指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "戸棚",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "分かれる場合はそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "トタン板（ビニールトタンを含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "1点に1枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "土鍋",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ドライバー（工具）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ドライヤー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ドラム缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "トレーニングマシン（家庭用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ドレッサー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ナイフ類",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「ナイフ」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "流し台",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "業者による改築等の場合は収集できません",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "鍋（金属製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "生ごみ処理機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "長靴",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "人形（紙・布以外）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "人形ケース（ガラス製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "人形ケース（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "猫砂（使用済）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "粘土（工作用・その他の材質）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "農業用機械",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "農業用ビニール",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ノート",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "のこぎり",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「のこぎり」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "バーベキューセット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "バインダー（文具）（紙・布製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "金具を含む",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "はがき（圧着式）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "バケツ（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "はさみ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「はさみ」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "はしご",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "パソコンキーボード及びマウス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "パソコンラック",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "発煙筒（未使用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "バッテリー（自動車用）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "バット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "5本でしばり1枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "発泡スチロール",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/19.pdf"
+  },
+  {
+   "name": "ハンガー（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ハンカチ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "汚れているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ハンディーファン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "BSチューナー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ビーズクッション",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ビーチサンダル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ビデオカメラ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "電池・バッテリーは取り除く。小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ビデオデッキ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ひな人形",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ひな人形（段飾り）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "持てる分で縛って1枚",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "避妊具",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "火鉢",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "自己搬入に限る P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ビン（飲用・食用以外）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ファンヒーター",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "灯油・電池は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ふすま（建築廃材を除く）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "1点に1枚の粗大ごみシールを貼る。合計5点まで。建築廃材の場合は専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブックカバー（ビニール製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "仏壇（ぶつだん）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "御魂抜き・御霊抜きをして自己搬入に限る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "布団",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば可燃ごみ。ひもでしばって1点に1枚の粗大ごみシールを貼る。ただし、敷布団と掛布団のセットであれば1枚の粗大ごみシールで可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "プリンタートナー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "メーカー・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブルーシート",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブルーレイディスク",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブルーレイデッキ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "古着・古布（再利用可能なもの）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "汚れているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブロック",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "自己搬入に限る P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "フロッピーディスク",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ブロワー（浄化槽）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ヘアースプレーの缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "カン",
+   "categoryId": "bottle_can",
+   "note": "必ず穴をあけてキャップを取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ベッド（ベビーベッド含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "上下の枠板、左右の側板、天板の3セットをそれぞれひもでしばって3枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ベッドのマットレス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ペット用のトイレ（紙製シート）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ヘッドホン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ペットボトル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "ペットボトル",
+   "categoryId": "bottle_can",
+   "note": "中を洗う P.2-3参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ペットボトルのふた",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ベビーバス",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ベルト",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ヘルメット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ペンキ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "ペンキの空き缶",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "スプレー式のものは必ず穴をあけてキャップを取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/20.pdf"
+  },
+  {
+   "name": "弁当箱（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "防虫剤",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "包丁",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "紙等に包み「包丁」と書く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ボウリングのボール",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "ボウリング場に相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ホース（ビニール製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ポータブル電源",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "メーカー・販売店・専門業者に依頼",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ボール（球）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ボールペン（金属製は除く）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "金属製は不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "保温庫",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ボタン電池",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "有害ごみ",
+   "categoryId": "hazardous",
+   "note": "セロハンテープで絶縁する",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ホッチキス（ステープラー）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ポット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ホットカーペット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "指定袋に入れば可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ホットプレート",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ほ乳ビン（耐熱ガラス製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "保冷庫",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "保冷剤",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "本（書籍）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "ひもでしばる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "本棚",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "分かれる場合はそれぞれに粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "マグネット",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "まくら・まくらカバー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "マッサージ機チェア",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "まな板（プラスチック製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "まな板（木製）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "マネキン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "環境課へ相談",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "木製品",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "指定袋に入らないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "餅つき機",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "指定袋にはいらないものは粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "物干しざお",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "長さ2m以下。5本でしばり1枚の粗大ごみシールを貼る",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "物干し台（コンクリート）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "自己搬入に限る P.9参照。支柱部分は切断して粗大ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "モバイルバッテリー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "有害ごみ",
+   "categoryId": "hazardous",
+   "note": "回収協力店または市役所・支所の専用ボックスへ P.12参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "やかん",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "湯呑み",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "P.9参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "湯沸かし器",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "よしず",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ライター（使い切り型を含む）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "ガスをすべて抜いて使いきる",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ラジオ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "小型廃家電可",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ラップ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ラップケース",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "刃は取り除く",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ラップケースの刃",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "不燃ごみ",
+   "categoryId": "non_burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ラップの芯",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "紙",
+   "categoryId": "paper",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ランドセル",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "リコーダー（金属製は除く）",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "プラごみ",
+   "categoryId": "plastic",
+   "note": "金属製は不燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "リチウムイオン電池",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "有害ごみ",
+   "categoryId": "hazardous",
+   "note": "回収協力店または市役所・支所の専用ボックスへ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "リヤカー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "粗大ごみ",
+   "categoryId": "oversized",
+   "note": "長さ2m以下",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/21.pdf"
+  },
+  {
+   "name": "ワープロのインクリボン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/22.pdf"
+  },
+  {
+   "name": "ワイシャツ",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "布",
+   "categoryId": "paper",
+   "note": "汚れているものは可燃ごみ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/22.pdf"
+  },
+  {
+   "name": "ワイヤレスイヤホン・ヘッドホン",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "小型廃家電",
+   "categoryId": "small_appliance",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/22.pdf"
+  },
+  {
+   "name": "ワインセラー",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "収集できません",
+   "categoryId": "not_collected",
+   "note": "家電リサイクル法対象 P.6参照",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/22.pdf"
+  },
+  {
+   "name": "輪ゴム",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "可燃ごみ",
+   "categoryId": "burnable",
+   "note": "",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/22.pdf"
+  }
+ ]
+}
