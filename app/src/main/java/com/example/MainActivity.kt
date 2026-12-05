@@ -8,6 +8,7 @@ import androidx.activity.viewModels
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.example.data.reminder.CollectionReminderScheduler
 import com.example.ui.screens.MainScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.viewmodel.GarbageViewModel
@@ -17,6 +18,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Schedule the daily collection-eve reminder check (~19:00)
+        CollectionReminderScheduler.schedule(this)
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {

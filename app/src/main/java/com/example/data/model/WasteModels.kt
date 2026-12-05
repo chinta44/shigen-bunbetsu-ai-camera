@@ -189,5 +189,17 @@ data class SortingResult(
     val partsBreakdown: List<WastePartItem> = emptyList(),
     val detectedTexts: List<String> = emptyList(),
     val officialGuidePdfUrl: String? = null,
-    val officialGuidePdfTitle: String? = null
+    val officialGuidePdfTitle: String? = null,
+    val isLearnedRule: Boolean = false // true when the verdict came from a learned rule (past user correction)
+)
+
+/**
+ * A sorting rule learned from a user's manual correction.
+ * Matched with top priority before the keyword engine and the AI.
+ */
+data class LearnedRule(
+    val keyword: String, // normalized item keyword (lowercase, trimmed)
+    val itemName: String, // display item name as corrected by the user
+    val categoryId: String,
+    val municipalityId: String
 )

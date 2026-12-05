@@ -31,6 +31,21 @@ interface AppConfigDao {
 }
 
 @Dao
+interface LearnedRuleDao {
+    @Query("SELECT * FROM learned_rules ORDER BY updatedAt DESC")
+    fun getAllRules(): Flow<List<LearnedRuleEntity>>
+
+    @Query("SELECT * FROM learned_rules WHERE municipalityId = :municipalityId ORDER BY updatedAt DESC")
+    suspend fun getForMunicipality(municipalityId: String): List<LearnedRuleEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(entity: LearnedRuleEntity): Long
+
+    @Query("DELETE FROM learned_rules WHERE id = :id")
+    suspend fun deleteById(id: Long)
+}
+
+@Dao
 interface CustomMunicipalityDao {
     @Query("SELECT * FROM custom_municipalities ORDER BY createdAt DESC")
     fun getAllCustomMunicipalities(): Flow<List<CustomMunicipalityEntity>>

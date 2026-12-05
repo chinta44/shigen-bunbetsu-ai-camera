@@ -16,9 +16,9 @@ import java.util.concurrent.TimeUnit
 class GeminiWasteService {
 
     private val client = OkHttpClient.Builder()
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .writeTimeout(30, TimeUnit.SECONDS)
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(15, TimeUnit.SECONDS)
+        .writeTimeout(15, TimeUnit.SECONDS)
         .build()
 
     private fun getPresetApiKey(): String {
@@ -37,7 +37,8 @@ class GeminiWasteService {
         prefectureName: String,
         oversizedThresholdCm: Int,
         customApiKey: String? = null,
-        targetItemHint: String? = null
+        targetItemHint: String? = null,
+        municipalityRulesText: String? = null
     ): WasteAiAnalysisResult = withContext(Dispatchers.IO) {
         val apiKey = if (!customApiKey.isNullOrBlank()) customApiKey.trim() else getPresetApiKey()
         if (apiKey.isBlank() || apiKey == "MY_GEMINI_API_KEY") {
@@ -80,6 +81,8 @@ class GeminiWasteService {
                 - スプレー缶・カセットボンベ：中身使い切り、火気のない屋外でガス抜きし【有害危険物】または【不燃ごみ】
                 - プラスチック製容器包装（プラマーク有）：水洗いして【プラスチック資源】
                 - 医薬品・化粧品容器：残液は紙に吸わせて【可燃ごみ】、ボトル本体は素材に応じて分別
+
+                ${if (!municipalityRulesText.isNullOrBlank()) "$municipalityRulesText\n\n上記の自治体公式ルールがある場合は、先に挙げた一般基準より優先して適用し、categoryHint は上記の区分定義にある区分名から選んでください。" else ""}
 
                 もし材質や大きさによって自治体の分別区分が分かれる場合は「isAmbiguous: true」とし、ユーザーに尋ねるべき追加質問を1〜2個生成してください。
 
@@ -149,35 +152,44 @@ class GeminiWasteService {
             val modelList = listOf("gemini-3.5-flash-lite", "gemini-3.8-flash")
             val modelUrls = modelList.map { "https://generativelanguage.googleapis.com/v1beta/models/$it:generateContent?key=$apiKey" }
 
-            for ((idx, url) in modelUrls.withIndex()) {
-                val req = Request.Builder()
-                    .url(url)
-                    .post(requestBody)
-                    .build()
-                val res = client.newCall(req).execute()
-                if (res.isSuccessful) {
-                    response = res
-                    break
-                } else {
-                    lastErrorCode = res.code
-                    val errorBody = res.body?.string().orEmpty()
-                    res.close()
-                    try {
-                        val errObj = JSONObject(errorBody).optJSONObject("error")
-                        lastErrorMessage = errObj?.optString("message") ?: "HTTP $lastErrorCode"
-                    } catch (_: Exception) {
-                        lastErrorMessage = "HTTP $lastErrorCode: $errorBody"
-                    }
-
-                    // If error is 503 (high demand), 429 (rate limit), 404 (model not found), or 500 (transient server error),
-                    // continue to next fallback model!
-                    if (res.code == 503 || res.code == 429 || res.code == 404 || res.code == 400 || res.code >= 500) {
-                        // Sleep briefly (200ms) before trying the next fallback model
-                        try { kotlinx.coroutines.delay(200) } catch (_: Exception) {}
-                        continue
+            modelLoop@ for ((idx, url) in modelUrls.withIndex()) {
+                // Primary model: retry once with a short backoff on 503/429 before falling back
+                val maxAttempts = if (idx == 0) 2 else 1
+                for (attempt in 1..maxAttempts) {
+                    val req = Request.Builder()
+                        .url(url)
+                        .post(requestBody)
+                        .build()
+                    val res = client.newCall(req).execute()
+                    if (res.isSuccessful) {
+                        response = res
+                        break@modelLoop
                     } else {
-                        // True unrecoverable error (e.g. 403 invalid API key)
-                        break
+                        lastErrorCode = res.code
+                        val errorBody = res.body?.string().orEmpty()
+                        res.close()
+                        try {
+                            val errObj = JSONObject(errorBody).optJSONObject("error")
+                            lastErrorMessage = errObj?.optString("message") ?: "HTTP $lastErrorCode"
+                        } catch (_: Exception) {
+                            lastErrorMessage = "HTTP $lastErrorCode: $errorBody"
+                        }
+
+                        // If error is 503 (high demand), 429 (rate limit), 404 (model not found), or 500 (transient server error),
+                        // continue to next fallback model!
+                        if (lastErrorCode == 503 || lastErrorCode == 429 || lastErrorCode == 404 || lastErrorCode == 400 || lastErrorCode >= 500) {
+                            if ((lastErrorCode == 503 || lastErrorCode == 429) && attempt < maxAttempts) {
+                                // Short backoff, then retry the SAME (primary) model once
+                                try { kotlinx.coroutines.delay(600) } catch (_: Exception) {}
+                                continue
+                            }
+                            // Sleep briefly (200ms) before trying the next fallback model
+                            try { kotlinx.coroutines.delay(200) } catch (_: Exception) {}
+                            break // to next model
+                        } else {
+                            // True unrecoverable error (e.g. 403 invalid API key)
+                            break@modelLoop
+                        }
                     }
                 }
             }

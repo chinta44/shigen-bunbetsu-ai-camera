@@ -9,10 +9,22 @@ data class VersionRelease(
 )
 
 object AppVersionManager {
-    const val CURRENT_VERSION_NAME = "1.4.7"
-    const val CURRENT_VERSION_CODE = 20
+    const val CURRENT_VERSION_NAME = "1.5.0"
+    const val CURRENT_VERSION_CODE = 21
 
     val VERSION_HISTORY: List<VersionRelease> = listOf(
+        VersionRelease(
+            versionName = "1.5.0",
+            versionCode = 21,
+            releaseDate = "2026-12-05",
+            title = "自治体ルール準拠のAI判定・訂正の学習・収集日前日通知",
+            changes = listOf(
+                "【自治体ルール準拠のAI判定】選択中の自治体の公式ルール（区分定義・指定袋/容器・プラ特記・粗大ごみの手続き・収集スケジュール）をAI判定プロンプトに組み込み、自治体の実ルールに沿った判定に強化",
+                "【訂正の学習】結果画面で分別区分を訂正すると学習ルールとして保存され、次回からは同じ品目をAIを使わず即判定（結果画面に「前回の訂正から学習」バッジ表示、履歴画面で学習ルールの一覧・削除が可能）",
+                "【収集日前日のお知らせ】明日が収集日の区分に、まだ出していない判定品目があれば前日19時頃に通知（設定でON/OFF可能・既定ON）",
+                "【判定の高速化】AI通信タイムアウトを30秒→15秒に短縮し、主モデル混雑時は短い間隔で1回だけ再試行してから予備モデルへ切り替え"
+            )
+        ),
         VersionRelease(
             versionName = "1.4.7",
             versionCode = 20,

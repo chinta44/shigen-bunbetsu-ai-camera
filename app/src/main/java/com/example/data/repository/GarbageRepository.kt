@@ -8,10 +8,12 @@ import com.example.data.ai.WasteClassifierEngine
 import com.example.data.local.AppConfigEntity
 import com.example.data.local.AppDatabase
 import com.example.data.local.CustomMunicipalityEntity
+import com.example.data.local.LearnedRuleEntity
 import com.example.data.local.ScanHistoryEntity
 import com.example.data.location.LocationHelper
 import com.example.data.model.CollectionSchedule
 import com.example.data.model.DropoffCategory
+import com.example.data.model.LearnedRule
 import com.example.data.model.Municipality
 import com.example.data.model.RecycleSpot
 import com.example.data.model.ScheduleRecurrence
@@ -35,6 +37,9 @@ class GarbageRepository(
     private val historyDao = db.scanHistoryDao()
     private val configDao = db.appConfigDao()
     private val customMunicipalityDao = db.customMunicipalityDao()
+    private val learnedRuleDao = db.learnedRuleDao()
+
+    val learnedRulesFlow: Flow<List<LearnedRuleEntity>> = learnedRuleDao.getAllRules()
 
     val scanHistoryFlow: Flow<List<ScanHistoryEntity>> = historyDao.getAllHistory()
     val engine: WasteClassifierEngine get() = classifierEngine
@@ -145,7 +150,41 @@ class GarbageRepository(
         } else {
             userApiKeyFlow.firstOrNull()
         }
-        return classifierEngine.analyzeImage(bitmap, municipality, keyword, key, targetItemHint)
+        val learnedRules = learnedRuleDao.getForMunicipality(municipality.id).map {
+            LearnedRule(keyword = it.keyword, itemName = it.itemName, categoryId = it.categoryId, municipalityId = it.municipalityId)
+        }
+        return classifierEngine.analyzeImage(bitmap, municipality, keyword, key, targetItemHint, learnedRules)
+    }
+
+    /**
+     * Save a rule learned from a user's manual correction (item name -> chosen category).
+     */
+    suspend fun saveLearnedRule(itemName: String, categoryId: String, municipality: Municipality) {
+        val keyword = WasteClassifierEngine.normalizeLearnedKeyword(itemName)
+        if (keyword.isBlank()) return
+        val category = municipality.categories.firstOrNull { it.id == categoryId } ?: return
+        learnedRuleDao.insert(
+            LearnedRuleEntity(
+                keyword = keyword,
+                itemName = itemName.trim(),
+                categoryId = category.id,
+                categoryName = category.name,
+                municipalityId = municipality.id,
+                municipalityName = municipality.name,
+                updatedAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    suspend fun deleteLearnedRule(id: Long) {
+        learnedRuleDao.deleteById(id)
+    }
+
+    val collectionReminderEnabledFlow: Flow<Boolean> = configDao.getConfig("collection_reminder_enabled")
+        .map { it?.value?.toBooleanStrictOrNull() ?: true }
+
+    suspend fun saveCollectionReminderEnabled(enabled: Boolean) {
+        configDao.setConfig(AppConfigEntity("collection_reminder_enabled", enabled.toString()))
     }
 
     fun createCustomResult(

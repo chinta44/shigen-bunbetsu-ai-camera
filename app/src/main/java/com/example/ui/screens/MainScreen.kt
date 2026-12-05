@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -74,6 +75,8 @@ fun MainScreen(viewModel: GarbageViewModel) {
 
     val isHapticsEnabled by viewModel.isHapticsEnabled.collectAsStateWithLifecycle()
     val isSoundEnabled by viewModel.isSoundEnabled.collectAsStateWithLifecycle()
+    val learnedRules by viewModel.learnedRules.collectAsStateWithLifecycle()
+    val isCollectionReminderEnabled by viewModel.isCollectionReminderEnabled.collectAsStateWithLifecycle()
     val targetItemHint by viewModel.targetItemHint.collectAsStateWithLifecycle()
 
     val isVoiceAssistantOpen by viewModel.isVoiceAssistantOpen.collectAsStateWithLifecycle()
@@ -112,6 +115,28 @@ fun MainScreen(viewModel: GarbageViewModel) {
             viewModel.detectGpsLocation()
         } else {
             viewModel.openMunicipalityPicker()
+        }
+    }
+
+    // Notification Permission Launcher (Android 13+ POST_NOTIFICATIONS)
+    val appContext = androidx.compose.ui.platform.LocalContext.current
+    var notificationPermissionRequested by remember { androidx.compose.runtime.mutableStateOf(false) }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { /* result is reflected by the system notification setting */ }
+
+    LaunchedEffect(isCollectionReminderEnabled) {
+        if (isCollectionReminderEnabled &&
+            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+            !notificationPermissionRequested
+        ) {
+            val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                appContext, Manifest.permission.POST_NOTIFICATIONS
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notificationPermissionRequested = true
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
     }
 
@@ -304,6 +329,8 @@ fun MainScreen(viewModel: GarbageViewModel) {
                     isSoundEnabled = isSoundEnabled,
                     onToggleHaptics = { viewModel.toggleHaptics() },
                     onToggleSound = { viewModel.toggleSound() },
+                    isCollectionReminderEnabled = isCollectionReminderEnabled,
+                    onToggleCollectionReminder = { viewModel.toggleCollectionReminder() },
                     targetItemHint = targetItemHint,
                     onTargetItemHintChanged = { viewModel.setTargetItemHint(it) },
                     onClearImage = { viewModel.clearCurrentBitmap() }
@@ -317,7 +344,9 @@ fun MainScreen(viewModel: GarbageViewModel) {
                     historyList = historyList,
                     onDeleteItem = { viewModel.deleteHistoryItem(it) },
                     onClearAll = { viewModel.clearAllHistory() },
-                    onStartScan = { viewModel.setSelectedTab(0) }
+                    onStartScan = { viewModel.setSelectedTab(0) },
+                    learnedRules = learnedRules,
+                    onDeleteLearnedRule = { viewModel.deleteLearnedRule(it) }
                 )
                 3 -> RecycleMapScreen(
                     currentMunicipality = currentMunicipality,

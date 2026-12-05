@@ -2,6 +2,7 @@ package com.example.data.ai
 
 import android.graphics.Bitmap
 import com.example.data.model.ClarificationQuestion
+import com.example.data.model.LearnedRule
 import com.example.data.model.Municipality
 import com.example.data.model.QuestionOption
 import com.example.data.model.SortingResult
@@ -31,37 +32,49 @@ class WasteClassifierEngine(
         municipality: Municipality,
         fallbackItemKeyword: String? = null,
         customApiKey: String? = null,
-        targetItemHint: String? = null
+        targetItemHint: String? = null,
+        learnedRules: List<LearnedRule> = emptyList()
     ): AnalysisOutput {
         if (bitmap != null) {
+            // Learned rules first: if the user specified the item (hint / keyword),
+            // a past correction decides instantly without calling Gemini.
+            val preKey = targetItemHint?.trim()?.ifBlank { null }
+                ?: fallbackItemKeyword?.trim()?.ifBlank { null }
+            if (preKey != null) {
+                findLearnedRule(preKey, learnedRules)?.let { rule ->
+                    return AnalysisOutput.Resolved(buildLearnedResult(preKey, rule, municipality))
+                }
+            }
+
             val aiResult = geminiService.analyzeWasteImage(
                 bitmap = bitmap,
                 municipalityName = municipality.name,
                 prefectureName = municipality.prefecture,
                 oversizedThresholdCm = municipality.oversizedThresholdCm,
                 customApiKey = customApiKey,
-                targetItemHint = targetItemHint
+                targetItemHint = targetItemHint,
+                municipalityRulesText = MunicipalityRulesPrompt.build(municipality)
             )
 
             when (aiResult) {
                 is WasteAiAnalysisResult.Success -> {
-                    val parsed = parseAiResponse(aiResult.jsonText, municipality)
+                    val parsed = parseAiResponse(aiResult.jsonText, municipality, learnedRules)
                     if (parsed != null) return parsed
                     // If JSON parsing fails:
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
                     return AnalysisOutput.Error("AIの解析結果を処理できませんでした。もう一度撮影するか、品名検索をご利用ください。")
                 }
                 is WasteAiAnalysisResult.KeyMissing -> {
                     // Stop silent fallback to plastic case!
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
                     return AnalysisOutput.Error("Gemini APIキーが未設定です。右上の鍵アイコン🔑から無料のAPIキーを登録すると、高精度なAI画像認識をご利用いただけます。")
                 }
                 is WasteAiAnalysisResult.Error -> {
                     // Stop silent fallback to plastic case!
-                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality)
-                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality)
+                    if (!targetItemHint.isNullOrBlank()) return analyzeByKeyword(targetItemHint, municipality, learnedRules)
+                    if (!fallbackItemKeyword.isNullOrBlank()) return analyzeByKeyword(fallbackItemKeyword, municipality, learnedRules)
                     return AnalysisOutput.Error("AI画像判定エラー: ${aiResult.message}\nAPIキーの有効性や通信状態をご確認ください。")
                 }
             }
@@ -71,13 +84,18 @@ class WasteClassifierEngine(
         val query = targetItemHint?.trim()?.ifBlank { null }
             ?: fallbackItemKeyword?.trim()
             ?: "不用品"
-        return analyzeByKeyword(query, municipality)
+        return analyzeByKeyword(query, municipality, learnedRules)
     }
 
     /**
      * Analyze by keyword / text query
      */
-    fun analyzeByKeyword(query: String, municipality: Municipality): AnalysisOutput {
+    fun analyzeByKeyword(query: String, municipality: Municipality, learnedRules: List<LearnedRule> = emptyList()): AnalysisOutput {
+        // Learned rules (from past user corrections) have the highest priority
+        findLearnedRule(query, learnedRules)?.let { rule ->
+            return AnalysisOutput.Resolved(buildLearnedResult(query.trim(), rule, municipality))
+        }
+
         val q = query.lowercase()
 
         // 0-AA. Footwear / Shoes / Sandals / Crocs (サンダル・クロックス・靴・スニーカー・長靴・スリッパ)
@@ -920,7 +938,7 @@ class WasteClassifierEngine(
         }
     }
 
-    private fun parseAiResponse(jsonText: String, municipality: Municipality): AnalysisOutput? {
+    private fun parseAiResponse(jsonText: String, municipality: Municipality, learnedRules: List<LearnedRule> = emptyList()): AnalysisOutput? {
         try {
             val root = JSONObject(jsonText)
             val itemName = root.optString("itemName", "検出品目")
@@ -1046,24 +1064,40 @@ class WasteClassifierEngine(
 
                 val score = root.optInt("confidenceScore", 92).coerceIn(50, 99)
 
-                return AnalysisOutput.Resolved(
-                    SortingResult(
-                        itemName = itemName,
-                        categoryName = matchedCat.name,
-                        categoryId = matchedCat.id,
-                        colorHex = matchedCat.colorHex,
-                        municipalityName = municipality.name,
-                        nextDateText = nextDateText,
-                        daysRemainingText = daysRemainingText,
-                        disposalAdvice = finalAdvice,
-                        sizeMaterialNotes = reason,
-                        requiresReservation = matchedCat.id == "oversized",
-                        isConfidenceHigh = score >= 80,
-                        confidenceScore = score,
-                        partsBreakdown = partsBreakdown,
-                        detectedTexts = detectedTexts
-                    )
+                val aiVerdict = SortingResult(
+                    itemName = itemName,
+                    categoryName = matchedCat.name,
+                    categoryId = matchedCat.id,
+                    colorHex = matchedCat.colorHex,
+                    municipalityName = municipality.name,
+                    nextDateText = nextDateText,
+                    daysRemainingText = daysRemainingText,
+                    disposalAdvice = finalAdvice,
+                    sizeMaterialNotes = reason,
+                    requiresReservation = matchedCat.id == "oversized",
+                    isConfidenceHigh = score >= 80,
+                    confidenceScore = score,
+                    partsBreakdown = partsBreakdown,
+                    detectedTexts = detectedTexts
                 )
+
+                // A learned rule (past user correction) for this item overrides the AI category
+                val learnedRule = findLearnedRule(itemName, learnedRules)
+                if (learnedRule != null) {
+                    val learned = createCustomSortingResult(itemName, learnedRule.categoryId, municipality, finalAdvice)
+                    return AnalysisOutput.Resolved(
+                        learned.copy(
+                            sizeMaterialNotes = "前回の訂正から学習したルールで区分を確定しました（AI判定: ${matchedCat.name}）",
+                            isConfidenceHigh = true,
+                            confidenceScore = 100,
+                            partsBreakdown = partsBreakdown,
+                            detectedTexts = detectedTexts,
+                            isLearnedRule = true
+                        )
+                    )
+                }
+
+                return AnalysisOutput.Resolved(aiVerdict)
             }
         } catch (e: Exception) {
             return null
@@ -1195,6 +1229,37 @@ class WasteClassifierEngine(
 
         // 10. 可燃ごみ（フォールバック）
         return municipality.categories.firstOrNull { it.id == "burnable" } ?: MunicipalityData.CAT_BURNABLE
+    }
+
+    // ---------------------------------------------------------------
+    // Learned rules (from user corrections)
+    // ---------------------------------------------------------------
+    private fun normalizeForLearnedMatch(text: String): String =
+        text.lowercase().replace(Regex("[\\s　]+"), "")
+
+    private fun findLearnedRule(text: String, learnedRules: List<LearnedRule>): LearnedRule? {
+        if (learnedRules.isEmpty()) return null
+        val normalized = normalizeForLearnedMatch(text)
+        if (normalized.length < 2) return null
+        return learnedRules.firstOrNull { rule ->
+            val key = normalizeForLearnedMatch(rule.keyword)
+            key.length >= 2 && (normalized.contains(key) || key.contains(normalized))
+        }
+    }
+
+    private fun buildLearnedResult(displayItemName: String, rule: LearnedRule, municipality: Municipality): SortingResult {
+        val base = createCustomSortingResult(displayItemName, rule.categoryId, municipality)
+        return base.copy(
+            sizeMaterialNotes = "前回の訂正から学習したルールで判定しました",
+            isConfidenceHigh = true,
+            confidenceScore = 100,
+            isLearnedRule = true
+        )
+    }
+
+    companion object {
+        /** Normalization applied to item names when storing a learned rule. */
+        fun normalizeLearnedKeyword(itemName: String): String = itemName.trim().lowercase()
     }
 
     /**

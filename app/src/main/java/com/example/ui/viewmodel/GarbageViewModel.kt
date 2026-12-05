@@ -8,12 +8,14 @@ import com.example.data.ai.WasteClassifierEngine
 import com.example.data.barcode.BarcodeAnalysisResult
 import com.example.data.barcode.BarcodeDatabase
 import com.example.data.barcode.BarcodeScannerHelper
+import com.example.data.local.LearnedRuleEntity
 import com.example.data.local.ScanHistoryEntity
 import com.example.data.model.ClarificationQuestion
 import com.example.data.model.Municipality
 import com.example.data.model.SortingResult
 import com.example.data.repository.GarbageRepository
 import com.example.data.repository.MunicipalityData
+import com.example.data.reminder.CollectionReminderScheduler
 import com.example.data.voice.VoiceQueryProcessor
 import com.example.data.voice.VoiceQueryResult
 import com.example.data.voice.VoiceTtsManager
@@ -46,6 +48,34 @@ class GarbageViewModel(application: Application) : AndroidViewModel(application)
 
     val historyList: StateFlow<List<ScanHistoryEntity>> = repository.scanHistoryFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val learnedRules: StateFlow<List<LearnedRuleEntity>> = repository.learnedRulesFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val isCollectionReminderEnabled: StateFlow<Boolean> = repository.collectionReminderEnabledFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
+    fun deleteLearnedRule(id: Long) {
+        viewModelScope.launch {
+            repository.deleteLearnedRule(id)
+            _statusNotification.value = "学習ルールを削除しました"
+        }
+    }
+
+    fun toggleCollectionReminder() {
+        viewModelScope.launch {
+            val next = !isCollectionReminderEnabled.value
+            repository.saveCollectionReminderEnabled(next)
+            val app = getApplication<Application>()
+            if (next) {
+                CollectionReminderScheduler.schedule(app)
+                _statusNotification.value = "収集日前日のお知らせをONにしました（毎晩19時頃にチェックします）"
+            } else {
+                CollectionReminderScheduler.cancel(app)
+                _statusNotification.value = "収集日前日のお知らせをOFFにしました"
+            }
+        }
+    }
 
     val userApiKey: StateFlow<String> = repository.userApiKeyFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
@@ -430,8 +460,10 @@ class GarbageViewModel(application: Application) : AndroidViewModel(application)
         _activeResult.value = newResult
         viewModelScope.launch {
             repository.saveToHistory(newResult)
+            // Learn from this correction: next time the same item is decided instantly
+            repository.saveLearnedRule(trimmed, categoryId, municipality)
             feedbackManager.playResultFeedback(isHapticsEnabled.value, isSoundEnabled.value)
-            _statusNotification.value = "「$trimmed」を「${newResult.categoryName}」として保存しました"
+            _statusNotification.value = "「$trimmed」を「${newResult.categoryName}」として保存しました（次回から学習ルールで即判定します）"
         }
     }
 

@@ -77,6 +77,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Mic
@@ -144,6 +145,8 @@ fun ScanScreen(
     isSoundEnabled: Boolean = true,
     onToggleHaptics: () -> Unit = {},
     onToggleSound: () -> Unit = {},
+    isCollectionReminderEnabled: Boolean = true,
+    onToggleCollectionReminder: () -> Unit = {},
     targetItemHint: String = "",
     onTargetItemHintChanged: (String) -> Unit = {},
     onClearImage: () -> Unit = {}
@@ -551,6 +554,56 @@ fun ScanScreen(
                             modifier = Modifier.testTag("toggle_sound_chip")
                         )
                     }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Collection Eve Reminder Settings Bar
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            RoundedCornerShape(10.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "収集日前日のお知らせ",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "明日が収集日の区分に、まだ出していない判定品目があれば前日19時頃に通知します",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    FilterChip(
+                        selected = isCollectionReminderEnabled,
+                        onClick = onToggleCollectionReminder,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (isCollectionReminderEnabled) Icons.Default.NotificationsActive else Icons.Default.NotificationsOff,
+                                contentDescription = null,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        },
+                        label = {
+                            Text(
+                                text = if (isCollectionReminderEnabled) "通知 ON" else "通知 OFF",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        },
+                        modifier = Modifier.testTag("toggle_collection_reminder_chip")
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
