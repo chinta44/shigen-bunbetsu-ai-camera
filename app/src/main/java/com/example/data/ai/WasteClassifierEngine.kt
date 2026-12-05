@@ -571,6 +571,8 @@ class WasteClassifierEngine(
                 ?: MunicipalityData.CAT_HAZARDOUS
             val schedule = municipality.schedules.firstOrNull { it.categoryId == category.id }
             val nextInfo = schedule?.getNextCollectionDate() ?: municipality.schedules.first().getNextCollectionDate()
+            // 愛西市の乾電池は公式分別表どおり「有害ごみ・年3回の指定日回収」（定期収集ではない）
+            val isAisai = municipality.id == "aisai"
 
             return AnalysisOutput.Resolved(
                 SortingResult(
@@ -579,9 +581,9 @@ class WasteClassifierEngine(
                     categoryId = category.id,
                     colorHex = category.colorHex,
                     municipalityName = municipality.name,
-                    nextDateText = nextInfo.dateText + nextInfo.dayOfWeekText,
-                    daysRemainingText = nextInfo.daysRemainingText,
-                    disposalAdvice = "【発火注意】モバイルバッテリー等のリチウムイオン電池は定期ごみに出せません。電器店やスーパーの回収BOXへお出しください。アルカリ乾電池は電極にセロハンテープを貼って絶縁してください。",
+                    nextDateText = if (isAisai) "6月・11月・2月の指定日" else nextInfo.dateText + nextInfo.dayOfWeekText,
+                    daysRemainingText = if (isAisai) "年3回の指定日回収" else nextInfo.daysRemainingText,
+                    disposalAdvice = if (isAisai) "乾電池は【有害ごみ】です。6月・11月・2月の指定日に、家庭ごみ集積場所または市役所の回収箱へお出しください。\n※アルカリ乾電池は電極にセロハンテープを貼って絶縁してください。\n【発火注意】モバイルバッテリー等のリチウムイオン電池は定期ごみに出せません。電器店やスーパーの回収BOXへお出しください。" else "【発火注意】モバイルバッテリー等のリチウムイオン電池は定期ごみに出せません。電器店やスーパーの回収BOXへお出しください。アルカリ乾電池は電極にセロハンテープを貼って絶縁してください。",
                     sizeMaterialNotes = "可燃・不燃ごみ袋に混入すると収集車の火災事故になります。",
                     requiresReservation = false
                 )

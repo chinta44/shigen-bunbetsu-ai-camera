@@ -9,10 +9,20 @@ data class VersionRelease(
 )
 
 object AppVersionManager {
-    const val CURRENT_VERSION_NAME = "1.6.0"
-    const val CURRENT_VERSION_CODE = 22
+    const val CURRENT_VERSION_NAME = "1.6.1"
+    const val CURRENT_VERSION_CODE = 23
 
     val VERSION_HISTORY: List<VersionRelease> = listOf(
+        VersionRelease(
+            versionName = "1.6.1",
+            versionCode = 23,
+            releaseDate = "2026-12-06",
+            title = "愛西市の乾電池ルールを公式分別表どおりに訂正",
+            changes = listOf(
+                "【愛西市ルール訂正】乾電池の出し方を公式「家庭ごみ分別表」どおりに訂正（有害ごみとして、6月・11月・2月の指定日に家庭ごみ集積場所または市役所の回収箱へ）。キーワード判定・AI判定プロンプトへ渡す自治体ルール文の両方に反映",
+                "【公式品目辞典】愛西市の辞典に「乾電池」の品目データを追加"
+            )
+        ),
         VersionRelease(
             versionName = "1.6.0",
             versionCode = 22,

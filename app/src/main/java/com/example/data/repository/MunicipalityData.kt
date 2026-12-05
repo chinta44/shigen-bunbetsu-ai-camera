@@ -393,7 +393,7 @@ object MunicipalityData {
             CollectionSchedule("paper", DayOfWeek.WEDNESDAY, ScheduleRecurrence.MonthlyWeeks(listOf(2, 4)), "第2・第4 水曜日（資源古紙・段ボール）"),
             CollectionSchedule("non_burnable", DayOfWeek.WEDNESDAY, ScheduleRecurrence.MonthlyWeeks(listOf(2)), "第2 水曜日（指定不燃物袋）"),
             CollectionSchedule("oversized", DayOfWeek.WEDNESDAY, ScheduleRecurrence.MonthlyWeeks(listOf(1, 3)), "集積所:第1水曜(200円券) / 戸別回収:第3水曜(予約制・500円券)"),
-            CollectionSchedule("hazardous", DayOfWeek.WEDNESDAY, ScheduleRecurrence.MonthlyWeeks(listOf(2)), "第2 水曜日（不燃・危険物・電池類）"),
+            CollectionSchedule("hazardous", DayOfWeek.WEDNESDAY, ScheduleRecurrence.MonthlyWeeks(listOf(2)), "乾電池は6月・11月・2月の指定日に集積場所または市役所の回収箱へ／蛍光管は拠点回収"),
             CollectionSchedule("small_appliance", null, ScheduleRecurrence.OnDemandReservation, "市役所・支所・公民館等の専用回収ボックス（開館中随時）")
         ),
         oversizedOfficialInfo = AISAI_OVERSIZED,

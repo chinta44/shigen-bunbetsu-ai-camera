@@ -3,10 +3,16 @@
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0+-blue.svg)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose%20M3-brightgreen.svg)](https://developer.android.com/jetpack/compose)
-[![Version](https://img.shields.io/badge/Version-v1.6.0-orange.svg)](https://github.com/)
+[![Version](https://img.shields.io/badge/Version-v1.6.1-orange.svg)](https://github.com/)
 
 カメラで撮影した写真や商品のバーコードから、お住まいの自治体ルールに応じた正しいゴミ・資源の分別区分を瞬時に判定・案内する Android アプリケーションです。  
 自治体ごとの分別基準、公式分別早見表PDFの直接照合、収集カレンダー、指定ごみ袋・粗大ごみ処理シールの実物見本写真ガイド、リサイクル回収拠点案内、GitHub Releases 自動アップデート機能を搭載しています。
+
+---
+
+### 📚 v1.6.1 アップデートの変更点（2026-12-06）
+- **愛西市の乾電池ルールを公式分別表どおりに訂正**
+  - 乾電池は「有害ごみ」として、6月・11月・2月の指定日に家庭ごみ集積場所または市役所の回収箱へ出すのが正しいルールでした。キーワード判定とAI判定プロンプトへ渡す自治体ルール文の両方を訂正し、公式品目辞典（愛西市）にも「乾電池」を追加しました。
 
 ---
 

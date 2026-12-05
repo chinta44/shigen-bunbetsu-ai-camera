@@ -725,6 +725,15 @@
    "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/15.pdf"
   },
   {
+   "name": "乾電池",
+   "reading": "",
+   "aliases": [],
+   "categoryLabel": "有害ごみ",
+   "categoryId": "hazardous",
+   "note": "6月・11月・2月の指定日に家庭ごみ集積場所または市役所の回収箱へ",
+   "sourceUrl": "https://www.city.aisai.lg.jp/cmsfiles/contents/0000017/17270/16.pdf"
+  },
+  {
    "name": "生木",
    "reading": "",
    "aliases": [],
